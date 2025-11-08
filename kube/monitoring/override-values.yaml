@@ -1,0 +1,4 @@
+grafana.ini:
+  server:
+    enforce_domain: false
+    root_url: "%(protocol)s://%(domain)s/"

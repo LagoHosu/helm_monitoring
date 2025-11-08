@@ -1,0 +1,25 @@
+serverFiles:
+  prometheus.yml:
+    scrape_configs:
+      # --- node-exporter (monitoring/prometheus-prometheus-node-exporter:9100)
+      - job_name: 'node-exporter'
+        kubernetes_sd_configs:
+          - role: endpoints
+        relabel_configs:
+          # 네임스페이스/서비스 이름으로 타깃 선별
+          - action: keep
+            source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_service_name, __meta_kubernetes_endpoint_port_name]
+            regex: monitoring;prometheus-prometheus-node-exporter;.* # port_name은 유동적이라 포트명은 와일드카드
+        metrics_path: /metrics
+        scheme: http
+
+      # --- kube-state-metrics (monitoring/prometheus-kube-state-metrics:8080)
+      - job_name: 'kube-state-metrics'
+        kubernetes_sd_configs:
+          - role: endpoints
+        relabel_configs:
+          - action: keep
+            source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_service_name]
+            regex: monitoring;prometheus-kube-state-metrics
+        metrics_path: /metrics
+        scheme: http

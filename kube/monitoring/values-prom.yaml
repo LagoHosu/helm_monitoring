@@ -1,0 +1,10 @@
+server:
+  retention: 12h
+  persistentVolume:
+    enabled: false         # emptyDir (가볍게)
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits:   { memory: 512Mi }
+# 기본값 그대로(=K8s 서비스/파드 주석 기반 autodiscovery)
+alertmanager:
+  enabled: false  # Grafana Alerting만 쓸 거면 끔(선택)

@@ -1,0 +1,15 @@
+{
+  "Comment": "Alias to Grafana NLB",
+  "Changes": [{
+    "Action": "UPSERT",
+    "ResourceRecordSet": {
+      "Name": "monitoring.withgod.click",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "ZIBE1TIR4HY56",
+        "DNSName": "a85bc5a37db064a4a874d92b3d95f37b-cdba05233f666f79.elb.ap-northeast-2.amazonaws.com",
+        "EvaluateTargetHealth": false
+      }
+    }
+  }]
+}
